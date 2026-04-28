@@ -1,0 +1,574 @@
+/**
+ * Car Ownership Cost Calculator - Styles
+ * 
+ * CSS Variable Schema:
+ * - Color variables define the theme palette (light mode by default)
+ * - Border & spacing variables control component sizing
+ * - Font variables ensure proper typographic hierarchy
+ * 
+ * Theme Support: Update these variables in a :root[data-theme="dark"] selector
+ * to support dark mode, or use prefers-color-scheme media query.
+ */
+
+:root {
+  /* ============ COLOR PALETTE ============ */
+  
+  /* Primary backgrounds */
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f5f5f5;
+  
+  /* Borders */
+  --color-border-primary: #d0d0d0;
+  --color-border-secondary: #e0e0e0;
+  --color-border-tertiary: #e8e8e8;
+  
+  /* Text */
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #666666;
+  --color-text-tertiary: #999999;
+  --color-text-danger: #d32f2f;
+  --color-text-success: #0f6e56;
+  
+  /* ============ TYPOGRAPHY ============ */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Monaco", "Menlo", "Ubuntu Mono", "Consolas", "source-code-pro", monospace;
+  
+  /* ============ SPACING & SIZING ============ */
+  --border-radius-lg: 8px;
+  --border-radius-md: 6px;
+  
+  /* ============ CAR COLOR PALETTE ============ */
+  /* Assigned sequentially to each added vehicle */
+}
+
+/**
+ * UTILITY CLASSES
+ */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/**
+ * GRID & LAYOUT
+ */
+
+.cars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  margin-bottom: 1.5rem;
+}
+
+/**
+ * CAR CARD COMPONENT
+ */
+
+.car-card {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  animation: fadeIn 0.2s ease;
+}
+
+.card-top {
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+  background: var(--color-background-secondary);
+}
+
+.card-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.name-inp {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--color-text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  outline: none;
+  min-width: 0;
+  font-family: inherit;
+}
+
+.name-inp::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.del-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-tertiary);
+  font-size: 16px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  line-height: 1;
+  transition: color 0.15s;
+}
+
+.del-btn:hover {
+  color: var(--color-text-danger);
+}
+
+.card-body {
+  padding: 14px;
+}
+
+/**
+ * CARD FORM ELEMENTS
+ */
+
+.type-btns {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 14px;
+  background: var(--color-background-secondary);
+  border-radius: 20px;
+  padding: 3px;
+}
+
+.tbtn {
+  flex: 1;
+  padding: 5px 6px;
+  border: none;
+  border-radius: 20px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+
+.tbtn.on {
+  background: var(--color-background-primary);
+  color: var(--color-text-primary);
+  border: 0.5px solid var(--color-border-secondary);
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.f2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.f3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.field input,
+.field select {
+  font-size: 13px;
+  padding: 6px 8px;
+  font-family: var(--font-mono);
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-secondary);
+  border-radius: 4px;
+  color: var(--color-text-primary);
+}
+
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--color-border-primary);
+}
+
+.sect {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 0.5px solid var(--color-border-tertiary);
+}
+
+.sect-lbl {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 8px;
+}
+
+/**
+ * MINI STATS (CARD SUMMARY)
+ */
+
+.mini-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 0.5px solid var(--color-border-tertiary);
+}
+
+.ms {
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-md);
+  padding: 8px;
+  text-align: center;
+}
+
+.msv {
+  font-size: 12px;
+  font-weight: 500;
+  font-family: var(--font-mono);
+  color: var(--color-text-primary);
+}
+
+.msl {
+  font-size: 10px;
+  color: var(--color-text-tertiary);
+  margin-top: 2px;
+}
+
+/**
+ * ADD VEHICLE BUTTON
+ */
+
+.add-card-btn {
+  background: var(--color-background-primary);
+  border: 1px dashed var(--color-border-secondary);
+  border-radius: var(--border-radius-lg);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  min-height: 120px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.15s;
+  padding: 0;
+}
+
+.add-card-btn:hover {
+  border-color: var(--color-text-primary);
+  color: var(--color-text-primary);
+  background: var(--color-background-secondary);
+}
+
+/**
+ * COMPARISON VIEW
+ */
+
+.cc {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.charts-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 14px 0;
+}
+
+.cb {
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-md);
+  padding: 12px;
+}
+
+.cl {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 8px;
+}
+
+/**
+ * COMPARISON TABLE
+ */
+
+.ct {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.ct th {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  padding: 7px 8px;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ct th:first-child {
+  text-align: left;
+}
+
+.ct td {
+  padding: 9px 8px;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-primary);
+}
+
+.ct td:first-child {
+  text-align: left;
+  font-family: var(--font-sans);
+}
+
+.ct tr:last-child td {
+  border-bottom: none;
+}
+
+/**
+ * CAR TABS (BREAKDOWN VIEW)
+ */
+
+.car-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.ctab {
+  padding: 4px 11px;
+  border-radius: 20px;
+  border: 0.5px solid var(--color-border-tertiary);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ctab.on {
+  border-color: var(--color-border-primary);
+  color: var(--color-text-primary);
+  background: var(--color-background-secondary);
+}
+
+/**
+ * YEARLY BREAKDOWN TABLE
+ */
+
+.yt {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.yt th {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  padding: 6px 8px;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+  text-align: right;
+}
+
+.yt th:first-child {
+  text-align: left;
+}
+
+.yt td {
+  padding: 6px 8px;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+  text-align: right;
+  font-family: var(--font-mono);
+  color: var(--color-text-primary);
+}
+
+.yt td:first-child {
+  text-align: left;
+  font-family: var(--font-sans);
+  color: var(--color-text-secondary);
+  font-size: 11px;
+}
+
+.yt .tr td {
+  font-weight: 500;
+  color: var(--color-text-primary);
+  border-top: 0.5px solid var(--color-border-primary);
+  border-bottom: none;
+  background: var(--color-background-secondary);
+}
+
+.yt .tr td:first-child {
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+}
+
+/**
+ * BADGES
+ */
+
+.badge {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+/* Badge colors by car type */
+.bc {
+  /* Cash purchase badge */
+  background: rgba(29, 158, 117, 0.12);
+  color: #0f6e56;
+}
+
+.bl {
+  /* Loan purchase badge */
+  background: rgba(55, 138, 221, 0.12);
+  color: #185fa5;
+}
+
+.bp {
+  /* Lease badge */
+  background: rgba(127, 119, 221, 0.12);
+  color: #534ab7;
+}
+
+/**
+ * SECTION HEADINGS
+ */
+
+.shd {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+/**
+ * LEGEND (for charts)
+ */
+
+.lg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+.li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.lsq {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/**
+ * ANIMATIONS
+ */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/**
+ * RESPONSIVE ADJUSTMENTS
+ */
+
+@media (max-width: 540px) {
+  .charts-row {
+    grid-template-columns: 1fr;
+  }
+
+  .f3 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/**
+ * DARK MODE SUPPORT (template for future)
+ * Uncomment and customize as needed:
+ * 
+ * @media (prefers-color-scheme: dark) {
+ *   :root {
+ *     --color-background-primary: #1a1a1a;
+ *     --color-background-secondary: #2a2a2a;
+ *     --color-border-primary: #444444;
+ *     --color-border-secondary: #3a3a3a;
+ *     --color-border-tertiary: #333333;
+ *     --color-text-primary: #e8e8e8;
+ *     --color-text-secondary: #999999;
+ *     --color-text-tertiary: #666666;
+ *     --color-text-danger: #ff4444;
+ *     --color-text-success: #4db8a0;
+ *   }
+ * }
+ */

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Ownership Cost Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main style="padding: 1rem 0">
+    <!-- VEHICLES SECTION -->
+    <section>
+      <div class="shd">Vehicles</div>
+      <div class="cars-grid" id="carsGrid">
+        <button class="add-card-btn" onclick="appState.addCar()">
+          <span style="font-size:24px;font-weight:300;color:var(--color-text-tertiary)">+</span>
+          <span>Add vehicle</span>
+        </button>
+      </div>
+
+      <!-- EMPTY STATE -->
+      <div id="emptyState" style="text-align:center;padding:40px 24px;color:var(--color-text-secondary)">
+        <div style="font-size:28px;margin-bottom:10px;opacity:.4">🚗</div>
+        <p style="font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px">Add vehicles to compare</p>
+        <p style="font-size:13px">Compare cash, loan, and lease options with full yearly cost breakdowns</p>
+      </div>
+
+      <!-- COMPARISON SECTION -->
+      <div id="comparisionSection" style="display:none">
+        <!-- Cost Comparison -->
+        <div class="cc">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+            <div class="shd" style="margin:0">Cost comparison</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--color-text-secondary)">
+              <span>Period:</span>
+              <input 
+                type="range" 
+                id="yearSlider" 
+                min="1" 
+                max="10" 
+                value="5" 
+                step="1"
+                style="width:90px"
+              >
+              <span 
+                id="yearLabel" 
+                style="font-family:var(--font-mono);font-size:14px;font-weight:500;color:var(--color-text-primary);min-width:52px"
+              >5 years</span>
+            </div>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="charts-row">
+            <!-- Bar Chart -->
+            <div class="cb">
+              <div class="cl">Net cost breakdown</div>
+              <div id="barLegend" class="lg"></div>
+              <div style="position:relative;width:100%;height:200px">
+                <canvas 
+                  id="barChart" 
+                  role="img" 
+                  aria-label="Stacked bar chart showing cost composition per vehicle"
+                ></canvas>
+              </div>
+            </div>
+
+            <!-- Line Chart -->
+            <div class="cb">
+              <div class="cl">Cumulative net cost over time</div>
+              <div id="lineLegend" class="lg"></div>
+              <div style="position:relative;width:100%;height:200px">
+                <canvas 
+                  id="lineChart" 
+                  role="img" 
+                  aria-label="Line chart showing cumulative net cost over years per vehicle"
+                ></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Comparison Table -->
+          <div style="overflow-x:auto">
+            <table class="ct">
+              <thead>
+                <tr>
+                  <th style="min-width:160px">Vehicle</th>
+                  <th>Type</th>
+                  <th>Upfront</th>
+                  <th>Payments</th>
+                  <th>Interest</th>
+                  <th>Running</th>
+                  <th>Residual</th>
+                  <th style="color:var(--color-text-primary)">Net cost</th>
+                  <th style="color:var(--color-text-primary)">/month</th>
+                </tr>
+              </thead>
+              <tbody id="comparisonTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Yearly Breakdown -->
+        <div class="cc">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+            <div class="shd" style="margin:0">Yearly breakdown</div>
+            <div class="car-tabs" id="carTabs"></div>
+          </div>
+          <div id="breakdownContent" style="overflow-x:auto"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Scripts -->
+  <!-- Chart.js library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  
+  <!-- Application modules (load in order) -->
+  <script src="utils.js"></script>
+  <script src="calculator.js"></script>
+  <script src="renderer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
