@@ -24,6 +24,8 @@ const appState = {
   
   // Chart.js instance storage (for cleanup on update)
   chartInstances: {},
+  currency: 'USD',
+  currencyOptions: ['USD', 'EUR', 'GBP', 'CAD', 'AUD', 'JPY', 'CNY'],
   
   // ==================== STATE MUTATIONS ====================
   
@@ -119,6 +121,12 @@ const appState = {
     }
   },
   
+  setCurrency(currency) {
+    if (!this.currencyOptions.includes(currency)) return;
+    this.currency = currency;
+    this.render();
+  },
+  
   /**
    * Set which car is being viewed in breakdown section
    */
@@ -186,6 +194,20 @@ function initializeApp() {
   if (yearSlider) {
     yearSlider.addEventListener('input', (e) => {
       appState.setComparisonYears(parseInt(e.target.value));
+    });
+  }
+
+  const currencySelector = getDom('currencySelector');
+  if (currencySelector) {
+    appState.currencyOptions.forEach(code => {
+      const option = document.createElement('option');
+      option.value = code;
+      option.textContent = code;
+      if (code === appState.currency) option.selected = true;
+      currencySelector.appendChild(option);
+    });
+    currencySelector.addEventListener('change', (e) => {
+      appState.setCurrency(e.target.value);
     });
   }
   

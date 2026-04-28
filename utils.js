@@ -13,10 +13,10 @@
  * @param {number} [decimalPlaces=0] - Number of decimal places (0 or 2)
  * @returns {string} Formatted currency string (e.g., "$30,000" or "$30,000.00")
  */
-function formatCurrency(amount, decimalPlaces = 0) {
+function formatCurrency(amount, currency = typeof appState !== 'undefined' ? appState.currency : 'USD', decimalPlaces = 0) {
   return new Intl.NumberFormat('en-US', {
     style: 'currency',
-    currency: 'USD',
+    currency,
     minimumFractionDigits: decimalPlaces,
     maximumFractionDigits: decimalPlaces
   }).format(amount);
@@ -27,13 +27,21 @@ function formatCurrency(amount, decimalPlaces = 0) {
  * Used for chart labels and summary numbers
  * 
  * @param {number} amount - Amount to format
+ * @param {string} [currency] - Currency code to use
  * @returns {string} Compact format (e.g., "$30k" for 30000, "$1,200" for 1200)
  */
-function formatCompactNumber(amount) {
-  if (amount >= 1000) {
-    return '$' + Math.round(amount / 1000) + 'k';
+function formatCompactNumber(amount, currency = typeof appState !== 'undefined' ? appState.currency : 'USD') {
+  if (Math.abs(amount) >= 1000) {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency,
+      notation: 'compact',
+      compactDisplay: 'short',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0
+    }).format(amount);
   }
-  return formatCurrency(amount);
+  return formatCurrency(amount, currency);
 }
 
 /**

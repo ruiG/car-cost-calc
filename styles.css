@@ -203,12 +203,41 @@
   border: 0.5px solid var(--color-border-secondary);
   border-radius: 4px;
   color: var(--color-text-primary);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .field input:focus,
 .field select:focus {
   outline: none;
   border-color: var(--color-border-primary);
+}
+
+.currency-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.currency-control label {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.currency-select {
+  min-width: 120px;
+  padding: 6px 8px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-secondary);
+  border-radius: 4px;
+  color: var(--color-text-primary);
 }
 
 .sect {

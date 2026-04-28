@@ -354,7 +354,7 @@ function createBarChart(cars, tcoList, chartInstances) {
           callbacks: {
             label: function(context) {
               const value = context.raw;
-              return context.dataset.label + ': ' + (value < 0 ? '-$' : '$') + Math.abs(value).toLocaleString();
+              return context.dataset.label + ': ' + formatCurrency(Math.abs(value), appState.currency);
             }
           }
         }
@@ -442,7 +442,7 @@ function createLineChart(cars, tcoList, chartInstances, numberOfYears) {
         tooltip: {
           callbacks: {
             label: function(context) {
-              return context.dataset.label + ': $' + context.raw.toLocaleString();
+              return context.dataset.label + ': ' + formatCurrency(context.raw, appState.currency);
             }
           }
         }
